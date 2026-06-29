@@ -1,0 +1,40 @@
+name: API CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - "global.json"
+      - ".github/workflows/api-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - "global.json"
+      - ".github/workflows/api-ci.yml"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore apps/api/WhyHub.slnx
+
+      - name: Build
+        run: dotnet build apps/api/WhyHub.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test apps/api/WhyHub.slnx --configuration Release --no-build --verbosity normal
+
+      - name: Format check
+        run: dotnet format apps/api/WhyHub.slnx --verify-no-changes --verbosity diagnostic

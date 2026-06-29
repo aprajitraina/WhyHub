@@ -1,0 +1,7 @@
+# Local development overrides (optional)
+# Copy to docker-compose.override.yml and customize as needed.
+
+services:
+  api:
+    environment:
+      Serilog__MinimumLevel__Default: Debug

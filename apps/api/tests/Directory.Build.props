@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- xUnit test method naming convention uses underscores -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+</Project>

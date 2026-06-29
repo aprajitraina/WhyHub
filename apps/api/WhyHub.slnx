@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WhyHub.Api/WhyHub.Api.csproj" />
+    <Project Path="src/WhyHub.Application/WhyHub.Application.csproj" />
+    <Project Path="src/WhyHub.Domain/WhyHub.Domain.csproj" />
+    <Project Path="src/WhyHub.Infrastructure/WhyHub.Infrastructure.csproj" />
+    <Project Path="src/WhyHub.SharedKernel/WhyHub.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WhyHub.Api.IntegrationTests/WhyHub.Api.IntegrationTests.csproj" />
+    <Project Path="tests/WhyHub.Application.UnitTests/WhyHub.Application.UnitTests.csproj" />
+    <Project Path="tests/WhyHub.ArchitectureTests/WhyHub.ArchitectureTests.csproj" />
+    <Project Path="tests/WhyHub.Domain.UnitTests/WhyHub.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

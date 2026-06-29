@@ -1,0 +1,85 @@
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+**/dist/
+**/build/
+**/.next/
+**/.nuxt/
+
+# Dependencies
+**/node_modules/
+**/packages/*/node_modules/
+
+# .NET
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+**/project.lock.json
+**/project.fragment.lock.json
+**/artifacts/
+**/.vs/
+
+# Rust
+**/target/
+**/*.rs.bk
+**/Cargo.lock
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/*.pfx
+**/*.pem
+**/secrets/
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+**/logs/
+**/*.log
+
+# Test / coverage
+**/coverage/
+**/.coverage
+**/TestResults/
+**/*.trx
+**/htmlcov/
+
+# Docker
+**/docker-compose.override.yml
+
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+!**/*.tfvars.example
+
+# MinIO / local data volumes
+**/data/
+**/volumes/
+
+# Generated
+**/openapi-generated/
+**/*.generated.*
+
+# Temporary
+**/tmp/
+**/temp/
+**/.cache/

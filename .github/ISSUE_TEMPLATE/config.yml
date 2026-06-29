@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Architecture Documentation
+    url: https://github.com/your-org/WhyHub/blob/main/docs/Architecture.md
+    about: Read the architecture docs before opening architecture discussions
+  - name: Contributing Guide
+    url: https://github.com/your-org/WhyHub/blob/main/CONTRIBUTING.md
+    about: Branching, commits, and PR guidelines

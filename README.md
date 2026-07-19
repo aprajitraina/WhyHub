@@ -78,27 +78,48 @@ Architecture Decision Records live in [`docs/adr/`](docs/adr/).
 
 ## Getting Started
 
+### Full stack (Docker)
+
+```bash
+# Requires Docker Desktop
+./scripts/docker-up.sh          # Linux/macOS
+./scripts/docker-up.ps1         # Windows
+
+# Or:
+docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env up --build
+```
+
+| Service | URL |
+|---------|-----|
+| Web | http://localhost:3000 |
+| API | http://localhost:8080 |
+| Swagger | http://localhost:8080/swagger |
+
+Copy `infra/docker/.env.example` to `infra/docker/.env` to customize ports and secrets.
+
+### Native development (API + web on host)
+
 ```bash
 # Start infrastructure dependencies
-docker compose -f infra/docker/docker-compose.yml up -d postgres redis minio
+docker compose -f infra/docker/docker-compose.yml up -d postgres redis minio blockchain
 
 # Run API
 cd apps/api
 dotnet run --project src/WhyHub.Api/WhyHub.Api.csproj
 
+# Run web (separate terminal)
+cd apps/web
+npm run dev
+
 # Run tests
+cd apps/api
 dotnet test WhyHub.slnx
 ```
 
 - API (local): http://localhost:5080
+- Web (local): http://localhost:5173
 - Swagger: http://localhost:5080/swagger
 - Health: http://localhost:5080/health
-
-Full stack with Docker:
-
-```bash
-docker compose -f infra/docker/docker-compose.yml up --build
-```
 
 ## Contributing
 

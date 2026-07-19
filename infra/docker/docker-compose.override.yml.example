@@ -5,3 +5,7 @@ services:
   api:
     environment:
       Serilog__MinimumLevel__Default: Debug
+
+  web:
+    ports:
+      - "5173:80"

@@ -75,8 +75,8 @@ gantt
 - [x] API versioning, rate limiting, Roslyn analyzers
 - [x] Docker Compose (postgres, redis, minio, api)
 - [x] GitHub Actions CI
-- [ ] Initialize `apps/web` Vite + React + Tailwind (Milestone 2b or parallel)
-- [ ] Initialize `apps/blockchain` Rust workspace (Milestone 11)
+- [ ] Initialize `apps/web` Vite + React + Tailwind (Milestone 2b or parallel) — **done in M4**
+- [x] Initialize `apps/blockchain` Rust workspace (Milestone 11)
 
 **Exit criteria:** `dotnet build`, `dotnet test` succeed; health endpoint returns 200.
 
@@ -84,192 +84,211 @@ gantt
 
 ## Milestone 3: Backend Foundation
 
+**Status:** Complete
+
 **Goal:** Database connectivity and persistence infrastructure.
 
 **Tasks:**
 
-- [ ] EF Core DbContext and base entity configuration
-- [ ] Initial migration (users table only)
-- [ ] Repository pattern where justified
-- [ ] Redis distributed cache integration
-- [ ] Configuration via `IOptions<T>`
-- [ ] Integration test project with Testcontainers
+- [x] EF Core DbContext and `IApplicationDbContext`
+- [x] `AuditableEntity` base type and `User` entity
+- [x] Initial migration (`users` table)
+- [x] Redis distributed cache integration
+- [x] `IUnitOfWork` + `TransactionBehavior` for CQRS commands
+- [x] PostgreSQL and Redis health checks
+- [x] Auto-migrate on Development startup
+- [x] Testcontainers integration tests (`[DockerFact]`)
+- [x] `scripts/db-migrate.ps1` and `db-migrate.sh`
 
-**Exit criteria:** API connects to PostgreSQL and Redis; migration applies cleanly.
+**Exit criteria:** `dotnet test` passes; migrations apply when PostgreSQL is available.
 
 ---
 
-## Milestone 4: Authentication
+## Milestone 4: Authentication ✅
+
+**Status:** Complete
 
 **Goal:** Complete auth flows.
 
 **Tasks:**
 
-- [ ] Register, login, refresh, logout
-- [ ] Email verification
-- [ ] Forgot / reset password
-- [ ] JWT + refresh token rotation
-- [ ] Rate limiting on auth endpoints
-- [ ] Auth integration tests
-- [ ] Web login/register pages
+- [x] Register, login, refresh, logout
+- [x] Email verification
+- [x] Forgot / reset password
+- [x] JWT + refresh token rotation
+- [x] Rate limiting on auth endpoints
+- [x] Auth integration tests
+- [x] Web login/register pages
 
 **Exit criteria:** User can register, verify email, login, refresh token, and logout.
 
 ---
 
-## Milestone 5: User Management
+## Milestone 5: User Management ✅
+
+**Status:** Complete
 
 **Goal:** Profile and account settings.
 
 **Tasks:**
 
-- [ ] Profile CRUD
-- [ ] Avatar upload (MinIO)
-- [ ] Settings (timezone, locale)
-- [ ] Device/session list and revocation
-- [ ] Activity feed (basic)
+- [x] Profile CRUD
+- [x] Avatar upload (MinIO)
+- [x] Settings (timezone, locale)
+- [x] Device/session list and revocation
+- [x] Activity feed (basic)
 
 **Exit criteria:** User can manage profile and view active sessions.
 
 ---
 
-## Milestone 6: Space Management
+## Milestone 6: Space Management ✅
+
+**Status:** Complete
 
 **Goal:** Workspaces with RBAC.
 
 **Tasks:**
 
-- [ ] Create, rename, delete Space
-- [ ] Invite, accept, decline, remove members
-- [ ] Role assignment (Owner, Admin, Member, Guest)
-- [ ] Permission authorization service
-- [ ] Ownership transfer
-- [ ] Space UI (list, create, settings, members)
+- [x] Create, rename, delete Space
+- [x] Invite, accept, decline, remove members
+- [x] Role assignment (Owner, Admin, Member, Guest)
+- [x] Permission authorization service
+- [x] Ownership transfer
+- [x] Space UI (list, create, settings, members)
 
 **Exit criteria:** Full invite flow works; RBAC integration tests pass.
 
 ---
 
-## Milestone 7: Chat
+## Milestone 7: Chat ✅
 
 **Goal:** Real-time messaging in Spaces.
 
 **Tasks:**
 
-- [ ] Message entity and persistence
-- [ ] SignalR ChatHub with Redis backplane
-- [ ] Typing indicators and read receipts
-- [ ] Message attachments (link to files)
-- [ ] Chat UI
+- [x] Message entity and persistence
+- [x] SignalR ChatHub with Redis backplane
+- [x] Typing indicators and read receipts
+- [x] Message attachments (link to files)
+- [x] Chat UI
 
 **Exit criteria:** Two users in a Space can exchange messages in real time.
 
 ---
 
-## Milestone 8: Files
+## Milestone 8: Files ✅
 
 **Goal:** File storage with encryption.
 
 **Tasks:**
 
-- [ ] MinIO integration
-- [ ] Upload/download with progress
-- [ ] Folder hierarchy
-- [ ] Server-side envelope encryption
-- [ ] File versioning
-- [ ] Files UI
+- [x] MinIO integration
+- [x] Upload/download with progress
+- [x] Folder hierarchy
+- [x] Server-side envelope encryption
+- [x] File versioning
+- [x] Files UI
 
 **Exit criteria:** User can upload, organize, download, and version files.
 
 ---
 
-## Milestone 9: Notes
+## Milestone 9: Notes ✅
 
 **Goal:** Collaborative notes with history.
 
 **Tasks:**
 
-- [ ] Note CRUD with Markdown
-- [ ] Autosave (debounced PATCH)
-- [ ] Version history
-- [ ] Notes UI with editor
+- [x] Note CRUD with Markdown
+- [x] Autosave (debounced PATCH)
+- [x] Version history
+- [x] Notes UI with editor
 
 **Exit criteria:** Notes autosave and version history is viewable.
 
 ---
 
-## Milestone 10: Tasks
+## Milestone 10: Tasks ✅
 
 **Goal:** Kanban task board.
 
 **Tasks:**
 
-- [ ] Task CRUD
-- [ ] Status columns and drag-and-drop
-- [ ] Due dates, priority, assignments
-- [ ] Kanban UI
+- [x] Task CRUD
+- [x] Status columns and drag-and-drop
+- [x] Due dates, priority, assignments
+- [x] Kanban UI
 
 **Exit criteria:** Team can manage tasks on a shared board.
 
 ---
 
-## Milestone 11: Blockchain Service
+## Milestone 11: Blockchain Service ✅
+
+**Status:** Complete
 
 **Goal:** Audit anchoring (no P2P/consensus).
 
 **Tasks:**
 
-- [ ] Wallet generation (Ed25519)
-- [ ] Transaction hashing and signing
-- [ ] Block creation and validation
-- [ ] gRPC/REST API for API integration
-- [ ] Outbox worker in API for async anchoring
-- [ ] Audit event pipeline
+- [x] Wallet generation (Ed25519)
+- [x] Transaction hashing and signing
+- [x] Block creation and validation
+- [x] REST API for API integration (`apps/blockchain`)
+- [x] Outbox worker in API for async anchoring
+- [x] Audit event pipeline
 
 **Exit criteria:** Critical API actions produce anchored audit records verifiable on chain.
 
 ---
 
-## Milestone 12: Explorer
+## Milestone 12: Explorer ✅
+
+**Status:** Complete
 
 **Goal:** Blockchain explorer UI and verification API.
 
 **Tasks:**
 
-- [ ] Explorer REST endpoints (blocks, transactions)
-- [ ] Verify hash endpoint
-- [ ] Web explorer page
-- [ ] Space audit log links to chain records
+- [x] Explorer REST endpoints (blocks, transactions)
+- [x] Verify hash endpoint
+- [x] Web explorer page
+- [x] Space audit log links to chain records
 
 **Exit criteria:** User can browse blocks and verify audit integrity.
 
 ---
 
-## Milestone 13: Notifications
+## Milestone 13: Notifications ✅
+
+**Status:** Complete
 
 **Goal:** In-app and email notifications.
 
 **Tasks:**
 
-- [ ] Notification entity and API
-- [ ] Email provider integration
-- [ ] In-app notification bell UI
-- [ ] Events: invites, mentions, task assignments
+- [x] Notification entity and API
+- [x] Email provider integration
+- [x] In-app notification bell UI
+- [x] Events: invites, mentions, task assignments
 
 **Exit criteria:** Users receive notifications for key events.
 
 ---
 
-## Milestone 14: Docker
+## Milestone 14: Docker ✅
+
+**Status:** Complete
 
 **Goal:** Full local stack via Docker Compose.
 
 **Tasks:**
 
-- [ ] Dockerfiles for api, web, blockchain
-- [ ] `docker-compose.yml` with all services
-- [ ] `.env.example` with documented variables
-- [ ] One-command local startup
+- [x] Dockerfiles for api, web, blockchain
+- [x] `docker-compose.yml` with all services
+- [x] `.env.example` with documented variables
+- [x] One-command local startup
 
 **Exit criteria:** Fresh clone runs with `docker compose up`.
 
